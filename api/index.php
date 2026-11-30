@@ -536,7 +536,7 @@ function page_health()
         } elseif ($code === 404) {
             $res['database'] = 'GAGAL - tabel belum dibuat. Jalankan supabase.sql di Supabase SQL Editor.';
         } elseif ($code === 401 || $code === 403) {
-            $res['database'] = 'GAGAL - key ditolak. Pakai secret / service_role key, bukan anon key.';
+    $res['database'] = 'GAGAL - HTTP ' . $code . ' - ' . $err;
         } else {
             $res['database'] = 'GAGAL - HTTP ' . $code . ' ' . $err;
         }
