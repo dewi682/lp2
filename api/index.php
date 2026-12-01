@@ -364,7 +364,7 @@ function page_admin(){
    redirect('/admin');
   }
  }
- if(!$user){page_head('Admin Login',true);echo '<main class="wrap"><h1>Admin Login</h1><div class="card">';if($msg)echo '<div class="alert">'.e($msg).'</div>';echo '<form method="post"><input type="hidden" name="act" value="login"><div class="field"><label class="lbl">Username</label><input name="username" autocomplete="username" required></div><div class="field"><label class="lbl">Password</label><input type="password" name="password" autocomplete="current-password" required></div><button class="btn">Masuk</button></form></div></main>';page_foot();return;}
+ if(!$user){page_head('Admin Login',true);echo '<main class="wrap"><h1>Admin Login</h1><div class="card">';if($msg)echo '<div class="alert">'.e($msg).'</div>';echo '<form method="post"><input type="hidden" name="act" value="login"><div class="field"><label class="lbl">Username</label><input type="text" name="username" autocomplete="username" required></div><div class="field"><label class="lbl">Password</label><input type="password" name="password" autocomplete="current-password" required></div><button class="btn">Masuk</button></form></div></main>';page_foot();return;}
  list($c,$rows,$err)=sb('GET',TABLE.'?select=*&order=created_at.desc&limit=1000');if(!is_array($rows))$rows=[];
  if(isset($_GET['export'])){security_headers(true);header('Content-Type:text/csv;charset=UTF-8');header('Content-Disposition:attachment;filename="landingpage.csv"');$o=fopen('php://output','w');fputcsv($o,['ID','Nama','WhatsApp','Usaha','Domain','Hosting','Status','Created']);foreach($rows as $r)fputcsv($o,array_values($r));fclose($o);exit;}
  list($uc,$users,)=sb('GET','admin_users?select=id,username,role,active,created_at&order=id.asc');if(!is_array($users))$users=[];
@@ -436,4 +436,3 @@ if ($page === 'admin') {
 } else {
     page_form();
 }
-
