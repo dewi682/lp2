@@ -17,3 +17,10 @@
 .status-pill.status-working{background:#f1eaff;color:#6941c6}
 .status-pill.status-done{background:var(--green-bg);color:var(--green)}
 @media(min-width:1101px){.stats-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* Admin navigation buttons and page switching */
+.nav-item{width:100%;border:0;background:transparent;text-align:left;cursor:pointer;font-family:inherit}
+.admin-page[hidden]{display:none!important}
+.records-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:12px;margin:0 0 16px}
+.records-toolbar input,.records-toolbar select{min-height:44px}
+.record-card[hidden]{display:none!important}
+@media(max-width:760px){.records-toolbar{grid-template-columns:1fr}}
